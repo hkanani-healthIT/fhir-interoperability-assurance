@@ -1,0 +1,17 @@
+{
+  "message_metadata": {
+    "sending_application": "DEMOADT",
+    "sending_facility": "DEMOHOSP",
+    "receiving_application": "FIMAS",
+    "receiving_facility": "DEMOLAB",
+    "message_datetime_raw": "20261201100000",
+    "message_type": "ADT",
+    "trigger_event": "A01",
+    "message_structure": "ADT_A01",
+    "control_id": "MSG001",
+    "processing_id": "T",
+    "version": "2.5.1"
+  },
+  "event": {"event_type": "A01", "recorded_datetime_raw": "20261201095900"},
+  "visit": {"set_id": "1", "patient_class": "I", "point_of_care": "WARD1", "room": "ROOM2", "bed": "BED3", "visit_id": "VISIT001", "assigning_authority": "DEMO", "identifier_type": "VN"}
+}

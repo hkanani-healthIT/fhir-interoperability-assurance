@@ -1,0 +1,221 @@
+{
+  "status": "partial",
+  "message_metadata": {
+    "sending_application": "DEMOADT",
+    "sending_facility": "DEMOHOSP",
+    "receiving_application": "FIMAS",
+    "receiving_facility": "DEMOLAB",
+    "message_datetime_raw": "20261201100000",
+    "message_type": "ADT",
+    "trigger_event": "A01",
+    "message_structure": "ADT_A01",
+    "control_id": "MSG001",
+    "processing_id": "T",
+    "version": "2.5.1"
+  },
+  "event": {
+    "event_type": "A01",
+    "recorded_datetime_raw": "20261201095900"
+  },
+  "visit": {
+    "set_id": "1",
+    "patient_class": "I",
+    "point_of_care": "WARD1",
+    "room": "ROOM2",
+    "bed": "BED3",
+    "visit_id": "VISIT001",
+    "assigning_authority": "DEMO",
+    "identifier_type": "VN"
+  },
+  "patient": {
+    "resourceType": "Patient",
+    "text": {
+      "status": "generated",
+      "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Patient: JOHN DOE</p><p>Medical record number: 10001</p><p>Identifier system: https://example.org/demo/mrn</p><p>Date of birth: 1980-05-15</p><p>Administrative gender: male</p></div>"
+    },
+    "identifier": [
+      {
+        "system": "https://example.org/demo/mrn",
+        "value": "10001",
+        "type": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            }
+          ]
+        }
+      }
+    ],
+    "name": [
+      {
+        "family": "DOE",
+        "given": [
+          "JOHN"
+        ]
+      }
+    ],
+    "birthDate": "1980-05-15",
+    "gender": "male"
+  },
+  "field_accounting": [
+    {
+      "source_field": "MSH-1",
+      "source_value": "|",
+      "status": "syntax_used"
+    },
+    {
+      "source_field": "MSH-2",
+      "source_value": "^~\\&",
+      "status": "syntax_used"
+    },
+    {
+      "source_field": "MSH-3",
+      "source_value": "DEMOADT",
+      "status": "retained_metadata"
+    },
+    {
+      "source_field": "MSH-4",
+      "source_value": "DEMOHOSP",
+      "status": "retained_metadata"
+    },
+    {
+      "source_field": "MSH-5",
+      "source_value": "FIMAS",
+      "status": "retained_metadata"
+    },
+    {
+      "source_field": "MSH-6",
+      "source_value": "DEMOLAB",
+      "status": "retained_metadata"
+    },
+    {
+      "source_field": "MSH-7",
+      "source_value": "20261201100000",
+      "status": "retained_metadata"
+    },
+    {
+      "source_field": "MSH-9",
+      "source_value": "ADT^A01^ADT_A01",
+      "status": "retained_metadata"
+    },
+    {
+      "source_field": "MSH-10",
+      "source_value": "MSG001",
+      "status": "retained_metadata"
+    },
+    {
+      "source_field": "MSH-11",
+      "source_value": "T",
+      "status": "retained_metadata"
+    },
+    {
+      "source_field": "MSH-12",
+      "source_value": "2.5.1",
+      "status": "retained_metadata"
+    },
+    {
+      "source_field": "EVN-1",
+      "source_value": "A01",
+      "status": "deferred_fhir_mapping"
+    },
+    {
+      "source_field": "EVN-2",
+      "source_value": "20261201095900",
+      "status": "deferred_fhir_mapping"
+    },
+    {
+      "source_field": "PV1-1",
+      "source_value": "1",
+      "status": "intentionally_not_mapped"
+    },
+    {
+      "source_field": "PV1-2",
+      "source_value": "I",
+      "status": "deferred_fhir_mapping"
+    },
+    {
+      "source_field": "PV1-3",
+      "source_value": "WARD1^ROOM2^BED3",
+      "status": "deferred_fhir_mapping"
+    },
+    {
+      "source_field": "PV1-19",
+      "source_value": "VISIT001^^^DEMO^VN",
+      "status": "deferred_fhir_mapping"
+    },
+    {
+      "source_field": "PID-3.1",
+      "target_element": "Patient.identifier[0].value",
+      "source_value": "10001",
+      "target_value": "10001",
+      "status": "mapped"
+    },
+    {
+      "source_field": "PID-3.4",
+      "target_element": "Patient.identifier[0].system",
+      "source_value": "DEMO",
+      "target_value": "https://example.org/demo/mrn",
+      "status": "mapped"
+    },
+    {
+      "source_field": "PID-3.5",
+      "target_element": "Patient.identifier[0].type",
+      "source_value": "MR",
+      "target_value": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+            "code": "MR",
+            "display": "Medical record number"
+          }
+        ]
+      },
+      "status": "mapped"
+    },
+    {
+      "source_field": "PID-5.1",
+      "target_element": "Patient.name[0].family",
+      "source_value": "DOE",
+      "target_value": "DOE",
+      "status": "mapped"
+    },
+    {
+      "source_field": "PID-5.2",
+      "target_element": "Patient.name[0].given",
+      "source_value": "JOHN",
+      "target_value": [
+        "JOHN"
+      ],
+      "status": "mapped"
+    },
+    {
+      "source_field": "PID-7",
+      "target_element": "Patient.birthDate",
+      "source_value": "19800515",
+      "target_value": "1980-05-15",
+      "status": "mapped"
+    },
+    {
+      "source_field": "PID-8",
+      "target_element": "Patient.gender",
+      "source_value": "M",
+      "target_value": "male",
+      "status": "mapped"
+    },
+    {
+      "source_field": "PID-1",
+      "source_value": "1",
+      "status": "intentionally_not_mapped",
+      "reason": "Segment sequence metadata"
+    }
+  ],
+  "issues": [],
+  "limitations": [
+    "Only Patient generated; EVN and PV1 FHIR mappings deferred",
+    "MSH metadata retained in report; no MessageHeader or Bundle generated",
+    "Local demo profile checks only; not full HL7 V2 conformance"
+  ],
+  "fhir_conformance": "not_checked"
+}

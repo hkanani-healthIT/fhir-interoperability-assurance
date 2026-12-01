@@ -1,0 +1,32 @@
+{
+  "resourceType": "Patient",
+  "text": {
+    "status": "generated",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Patient: JOHN DOE</p><p>Medical record number: 10001</p><p>Identifier system: https://example.org/demo/mrn</p><p>Date of birth: 1980-05-15</p><p>Administrative gender: male</p></div>"
+  },
+  "identifier": [
+    {
+      "system": "https://example.org/demo/mrn",
+      "value": "10001",
+      "type": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+            "code": "MR",
+            "display": "Medical record number"
+          }
+        ]
+      }
+    }
+  ],
+  "name": [
+    {
+      "family": "DOE",
+      "given": [
+        "JOHN"
+      ]
+    }
+  ],
+  "birthDate": "1980-05-15",
+  "gender": "male"
+}

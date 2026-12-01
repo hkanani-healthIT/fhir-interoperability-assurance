@@ -1,6 +1,6 @@
 # FHIR Interoperability & Mapping Assurance Studio (FIMAS)
 
-![Version](https://img.shields.io/badge/version-0.1.0-blue)
+![Version](https://img.shields.io/badge/version-0.2.0-blue)
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
 ![FHIR](https://img.shields.io/badge/FHIR-R4-orange)
 ![HL7](https://img.shields.io/badge/HL7-V2.5.1-green)
@@ -20,7 +20,7 @@ Data transformation between these standards introduces challenges involving inco
 
 A structurally valid FHIR resource does not necessarily guarantee that source information has been accurately preserved.
 
-## Current Release — v0.1.0
+## Previous Release — v0.1.0
 
 The initial prototype transforms selected demographic fields from a synthetic HL7 V2 PID segment into a FHIR R4 Patient resource.
 
@@ -62,6 +62,56 @@ The initial synthetic Patient example achieved:
 Independent validation was performed against base FHIR R4 using the HL7 FHIR Validator with example URLs permitted for synthetic testing.
 
 See the [Validation Report](validation/patient_001_validation.md) for detailed findings and limitations.
+
+## Current Milestone — v0.2.0
+
+### HL7 ADT Message Processing & Message-Level Assurance
+
+FIMAS now supports ingestion of a restricted synthetic HL7 V2.5.1 ADT A01 message containing MSH, EVN, PID and PV1 segments.
+
+The implementation reuses the original Patient transformation function while adding message metadata extraction, segment-level checks and explicit accounting for information that has not yet been mapped into FHIR.
+
+### Implemented Capabilities
+
+- Restricted ADT A01 message ingestion
+- Message type and version identification
+- Sending and receiving system metadata extraction
+- Message control ID extraction
+- Event and visit metadata extraction
+- Reusable Patient transformation
+- Message-level field accounting
+- Unsupported segment and field detection
+- Partial-conversion status reporting
+- Expanded automated regression testing
+
+### Running the ADT Prototype
+
+```powershell
+python -m src.adt_parser
+python -m pytest -q
+```
+
+Generated outputs:
+
+- `reports/adt_001_patient.json`
+- `reports/adt_001_assurance.json`
+
+### Documentation
+
+- [ADT Message Design](docs/adt-message-design.md)
+- [ADT Mapping Scope](mappings/adt-message-scope.csv)
+- [ADT Validation Evidence](validation/adt_001_validation.md)
+- [Existing Converter Benchmark Plan](docs/adt-benchmark-plan.md)
+
+### Implementation Limitations
+
+The successful message status is partial because only a Patient resource is generated.
+
+Event and visit information is retained in the assurance report. FHIR Encounter, MessageHeader, Provenance and Bundle generation remain future development activities.
+
+This is a restricted synthetic demonstration profile, not a general-purpose HL7 V2 conformance validator.
+
+All datasets are synthetic.
 
 ## Technology Stack
 
