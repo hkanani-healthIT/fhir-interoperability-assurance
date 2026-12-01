@@ -1,0 +1,8 @@
+source_field,target_element,transformation
+PID-3.1,Patient.identifier.value,Direct mapping
+PID-3.4,Patient.identifier.system,Configured namespace lookup
+PID-3.5,Patient.identifier.type,Identifier type mapping
+PID-5.1,Patient.name.family,Direct mapping
+PID-5.2,Patient.name.given,Convert to array
+PID-7,Patient.birthDate,Convert YYYYMMDD to YYYY-MM-DD
+PID-8,Patient.gender,Configured terminology mapping

@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Java Virtual Machine diagnostic logs
+hs_err_pid*.log
+replay_pid*.log
