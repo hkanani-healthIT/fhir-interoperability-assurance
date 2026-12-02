@@ -1,0 +1,4 @@
+{
+  "adt_001": {"patient_id": "10001", "family": "DOE", "given": "JOHN", "birthDate": "1980-05-15", "gender": "male", "visit_id": "VISIT001", "class": "IMP", "status": "in-progress", "ward": "WARD1", "room": "ROOM2", "bed": "BED3"},
+  "adt_003": {"patient_id": "10003", "family": "SMITH", "given": "JANE", "birthDate": "1992-03-10", "gender": "female", "visit_id": "VISIT003", "class": "IMP", "status": "in-progress", "ward": "WARD2", "room": "ROOM4", "bed": "BED5"}
+}

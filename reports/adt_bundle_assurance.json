@@ -1,0 +1,447 @@
+{
+  "status": "partial",
+  "message_metadata": {
+    "sending_application": "DEMOADT",
+    "sending_facility": "DEMOHOSP",
+    "receiving_application": "FIMAS",
+    "receiving_facility": "DEMOLAB",
+    "message_datetime_raw": "20261201100000",
+    "message_type": "ADT",
+    "trigger_event": "A01",
+    "message_structure": "ADT_A01",
+    "control_id": "MSG001",
+    "processing_id": "T",
+    "version": "2.5.1"
+  },
+  "event": {
+    "event_type": "A01",
+    "recorded_datetime_raw": "20261201095900"
+  },
+  "visit": {
+    "set_id": "1",
+    "patient_class": "I",
+    "point_of_care": "WARD1",
+    "room": "ROOM2",
+    "bed": "BED3",
+    "visit_id": "VISIT001",
+    "assigning_authority": "DEMO",
+    "identifier_type": "VN"
+  },
+  "patient": {
+    "resourceType": "Patient",
+    "text": {
+      "status": "generated",
+      "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Patient: JOHN DOE</p><p>Medical record number: 10001</p><p>Identifier system: https://example.org/demo/mrn</p><p>Date of birth: 1980-05-15</p><p>Administrative gender: male</p></div>"
+    },
+    "identifier": [
+      {
+        "system": "https://example.org/demo/mrn",
+        "value": "10001",
+        "type": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            }
+          ]
+        }
+      }
+    ],
+    "name": [
+      {
+        "family": "DOE",
+        "given": [
+          "JOHN"
+        ]
+      }
+    ],
+    "birthDate": "1980-05-15",
+    "gender": "male"
+  },
+  "field_accounting": [
+    {
+      "source_field": "MSH-1",
+      "source_value": "|",
+      "status": "syntax_used"
+    },
+    {
+      "source_field": "MSH-2",
+      "source_value": "^~\\&",
+      "status": "syntax_used"
+    },
+    {
+      "source_field": "MSH-3",
+      "source_value": "DEMOADT",
+      "status": "retained_metadata"
+    },
+    {
+      "source_field": "MSH-4",
+      "source_value": "DEMOHOSP",
+      "status": "retained_metadata"
+    },
+    {
+      "source_field": "MSH-5",
+      "source_value": "FIMAS",
+      "status": "retained_metadata"
+    },
+    {
+      "source_field": "MSH-6",
+      "source_value": "DEMOLAB",
+      "status": "retained_metadata"
+    },
+    {
+      "source_field": "MSH-7",
+      "source_value": "20261201100000",
+      "status": "retained_metadata"
+    },
+    {
+      "source_field": "MSH-9",
+      "source_value": "ADT^A01^ADT_A01",
+      "status": "retained_metadata"
+    },
+    {
+      "source_field": "MSH-10",
+      "source_value": "MSG001",
+      "status": "retained_metadata"
+    },
+    {
+      "source_field": "MSH-11",
+      "source_value": "T",
+      "status": "retained_metadata"
+    },
+    {
+      "source_field": "MSH-12",
+      "source_value": "2.5.1",
+      "status": "retained_metadata"
+    },
+    {
+      "source_field": "EVN-1",
+      "source_value": "A01",
+      "status": "deferred_fhir_mapping"
+    },
+    {
+      "source_field": "EVN-2",
+      "source_value": "20261201095900",
+      "status": "deferred_fhir_mapping"
+    },
+    {
+      "source_field": "PV1-1",
+      "source_value": "1",
+      "status": "intentionally_not_mapped"
+    },
+    {
+      "source_field": "PV1-2",
+      "source_value": "I",
+      "status": "mapped",
+      "target_elements": {
+        "Encounter.class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP",
+          "display": "inpatient encounter"
+        },
+        "Encounter.status": "in-progress"
+      }
+    },
+    {
+      "source_field": "PV1-3",
+      "source_value": "WARD1^ROOM2^BED3",
+      "status": "mapped",
+      "target_elements": {
+        "Location.ward.name": "WARD1",
+        "Location.room.name": "ROOM2",
+        "Location.bed.name": "BED3",
+        "Encounter.location": [
+          {
+            "location": {
+              "reference": "urn:uuid:0675779e-6be2-5328-aa78-fdd76e3d9f8b"
+            },
+            "status": "active"
+          }
+        ],
+        "Location.room.partOf": {
+          "reference": "urn:uuid:183e90f2-3a01-521d-884e-eb69d2c93d87"
+        },
+        "Location.bed.partOf": {
+          "reference": "urn:uuid:94574965-9069-5a1e-ab12-1d4d99ef0861"
+        }
+      }
+    },
+    {
+      "source_field": "PV1-19",
+      "source_value": "VISIT001^^^DEMO^VN",
+      "status": "mapped",
+      "target_elements": {
+        "Encounter.identifier": [
+          {
+            "system": "https://example.org/demo/visit",
+            "value": "VISIT001",
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "VN",
+                  "display": "Visit number"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "source_field": "PID-3.1",
+      "target_element": "Patient.identifier[0].value",
+      "source_value": "10001",
+      "target_value": "10001",
+      "status": "mapped"
+    },
+    {
+      "source_field": "PID-3.4",
+      "target_element": "Patient.identifier[0].system",
+      "source_value": "DEMO",
+      "target_value": "https://example.org/demo/mrn",
+      "status": "mapped"
+    },
+    {
+      "source_field": "PID-3.5",
+      "target_element": "Patient.identifier[0].type",
+      "source_value": "MR",
+      "target_value": {
+        "coding": [
+          {
+            "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+            "code": "MR",
+            "display": "Medical record number"
+          }
+        ]
+      },
+      "status": "mapped"
+    },
+    {
+      "source_field": "PID-5.1",
+      "target_element": "Patient.name[0].family",
+      "source_value": "DOE",
+      "target_value": "DOE",
+      "status": "mapped"
+    },
+    {
+      "source_field": "PID-5.2",
+      "target_element": "Patient.name[0].given",
+      "source_value": "JOHN",
+      "target_value": [
+        "JOHN"
+      ],
+      "status": "mapped"
+    },
+    {
+      "source_field": "PID-7",
+      "target_element": "Patient.birthDate",
+      "source_value": "19800515",
+      "target_value": "1980-05-15",
+      "status": "mapped"
+    },
+    {
+      "source_field": "PID-8",
+      "target_element": "Patient.gender",
+      "source_value": "M",
+      "target_value": "male",
+      "status": "mapped"
+    },
+    {
+      "source_field": "PID-1",
+      "source_value": "1",
+      "status": "intentionally_not_mapped",
+      "reason": "Segment sequence metadata"
+    }
+  ],
+  "issues": [],
+  "limitations": [
+    "Collection Bundle only; no FHIR message or transaction semantics",
+    "EVN deferred; MSH retained as report metadata",
+    "No Encounter.period inferred from event or message timestamps",
+    "Synthetic namespace and bundle-local location identity only",
+    "Local profile checks, not full HL7 V2 conformance"
+  ],
+  "fhir_conformance": "not_checked",
+  "bundle": {
+    "resourceType": "Bundle",
+    "type": "collection",
+    "entry": [
+      {
+        "fullUrl": "urn:uuid:65e88013-1f13-567e-bd4d-674705012668",
+        "resource": {
+          "resourceType": "Patient",
+          "text": {
+            "status": "generated",
+            "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Patient: JOHN DOE</p><p>Medical record number: 10001</p><p>Identifier system: https://example.org/demo/mrn</p><p>Date of birth: 1980-05-15</p><p>Administrative gender: male</p></div>"
+          },
+          "identifier": [
+            {
+              "system": "https://example.org/demo/mrn",
+              "value": "10001",
+              "type": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                    "code": "MR",
+                    "display": "Medical record number"
+                  }
+                ]
+              }
+            }
+          ],
+          "name": [
+            {
+              "family": "DOE",
+              "given": [
+                "JOHN"
+              ]
+            }
+          ],
+          "birthDate": "1980-05-15",
+          "gender": "male"
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:ba58d674-a022-5add-854c-4b957d5d611d",
+        "resource": {
+          "resourceType": "Encounter",
+          "text": {
+            "status": "generated",
+            "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Visit: VISIT001</p><p>Class: inpatient encounter</p><p>Status: in-progress</p><p>Location: WARD1 / ROOM2 / BED3</p><p>Patient MRN: 10001</p></div>"
+          },
+          "identifier": [
+            {
+              "system": "https://example.org/demo/visit",
+              "value": "VISIT001",
+              "type": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                    "code": "VN",
+                    "display": "Visit number"
+                  }
+                ]
+              }
+            }
+          ],
+          "status": "in-progress",
+          "class": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+            "code": "IMP",
+            "display": "inpatient encounter"
+          },
+          "subject": {
+            "reference": "urn:uuid:65e88013-1f13-567e-bd4d-674705012668"
+          },
+          "location": [
+            {
+              "location": {
+                "reference": "urn:uuid:0675779e-6be2-5328-aa78-fdd76e3d9f8b"
+              },
+              "status": "active"
+            }
+          ]
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:183e90f2-3a01-521d-884e-eb69d2c93d87",
+        "resource": {
+          "resourceType": "Location",
+          "name": "WARD1",
+          "mode": "instance",
+          "physicalType": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+                "code": "wa"
+              }
+            ]
+          },
+          "text": {
+            "status": "generated",
+            "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Ward: WARD1</p></div>"
+          }
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:94574965-9069-5a1e-ab12-1d4d99ef0861",
+        "resource": {
+          "resourceType": "Location",
+          "name": "ROOM2",
+          "mode": "instance",
+          "physicalType": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+                "code": "ro"
+              }
+            ]
+          },
+          "text": {
+            "status": "generated",
+            "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Room: ROOM2</p><p>Part of: WARD1</p></div>"
+          },
+          "partOf": {
+            "reference": "urn:uuid:183e90f2-3a01-521d-884e-eb69d2c93d87"
+          }
+        }
+      },
+      {
+        "fullUrl": "urn:uuid:0675779e-6be2-5328-aa78-fdd76e3d9f8b",
+        "resource": {
+          "resourceType": "Location",
+          "name": "BED3",
+          "mode": "instance",
+          "physicalType": {
+            "coding": [
+              {
+                "system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+                "code": "bd"
+              }
+            ]
+          },
+          "text": {
+            "status": "generated",
+            "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Bed: BED3</p><p>Part of: ROOM2</p></div>"
+          },
+          "partOf": {
+            "reference": "urn:uuid:94574965-9069-5a1e-ab12-1d4d99ef0861"
+          }
+        }
+      }
+    ]
+  },
+  "reference_integrity": "passed",
+  "derived_elements": [
+    {
+      "element": "Encounter.status",
+      "rule": "Inpatient I and no discharge field in restricted A01 profile"
+    },
+    {
+      "element": "Encounter.location.status",
+      "rule": "Active assignment in restricted A01 profile"
+    },
+    {
+      "element": "Location.physicalType",
+      "rule": "Demo point of care is a ward; room and bed follow PV1-3 hierarchy"
+    },
+    {
+      "element": "Bundle.entry.fullUrl",
+      "rule": "Deterministic bundle-local UUID; not enterprise identity"
+    },
+    {
+      "element": "Encounter.subject",
+      "rule": "References the Patient from the same input message"
+    },
+    {
+      "element": "Encounter.identifier.system",
+      "rule": "DEMO visit namespace distinct from MRN namespace"
+    },
+    {
+      "element": "Resource.text",
+      "rule": "Generated human-readable narratives"
+    }
+  ]
+}
