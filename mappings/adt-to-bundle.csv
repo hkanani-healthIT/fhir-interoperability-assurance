@@ -1,0 +1,17 @@
+source_field,target_element,rule,status
+PID,Patient,Reuse v0.1 mapping and narrative,mapped
+PV1-2,Encounter.class,Inpatient I to IMP,mapped
+PV1-2,Encounter.status,In-progress in restricted A01 with no discharge time,derived_from_source
+PV1-3.1,Location(ward).name,Demo convention treats point of care as ward,mapped
+PV1-3.2,Location(room).name,Direct name,mapped
+PV1-3.3,Location(bed).name,Direct name,mapped
+PV1-3,Location.physicalType,Configure wa ro bd by role,derived_from_source
+PV1-3,Location.partOf,Link bed to room and room to ward,derived_from_source
+PV1-3,Encounter.location,Reference bed with active assignment,derived_from_source
+PV1-19.1,Encounter.identifier.value,Direct mapping,mapped
+PV1-19.4,Encounter.identifier.system,DEMO visit namespace lookup,mapped
+PV1-19.5,Encounter.identifier.type,VN coding,mapped
+PID + PV1,Encounter.subject,Link Patient from same message,derived_from_source
+EVN-1 and EVN-2,Report event metadata,Retain original values,deferred_fhir_mapping
+MSH,Report message metadata,Preserve previous accounting,retained_metadata
+Bundle.entry.fullUrl,Bundle-local UUID,Deterministic per selected message content and role,derived_from_source
