@@ -1,0 +1,149 @@
+{
+  "resourceType": "Bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "fullUrl": "urn:uuid:df7b0a42-c3e6-5536-95de-25b2d432d5cd",
+      "resource": {
+        "resourceType": "Patient",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Patient: JANE SMITH</p><p>Medical record number: 10003</p><p>Identifier system: https://example.org/demo/mrn</p><p>Date of birth: 1992-03-10</p><p>Administrative gender: female</p></div>"
+        },
+        "identifier": [
+          {
+            "system": "https://example.org/demo/mrn",
+            "value": "10003",
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "MR",
+                  "display": "Medical record number"
+                }
+              ]
+            }
+          }
+        ],
+        "name": [
+          {
+            "family": "SMITH",
+            "given": [
+              "JANE"
+            ]
+          }
+        ],
+        "birthDate": "1992-03-10",
+        "gender": "female"
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:d34b9f10-6603-51ea-93dc-ff9d45aab648",
+      "resource": {
+        "resourceType": "Encounter",
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Visit: VISIT003</p><p>Class: inpatient encounter</p><p>Status: in-progress</p><p>Location: WARD2 / ROOM4 / BED5</p><p>Patient MRN: 10003</p></div>"
+        },
+        "identifier": [
+          {
+            "system": "https://example.org/demo/visit",
+            "value": "VISIT003",
+            "type": {
+              "coding": [
+                {
+                  "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                  "code": "VN",
+                  "display": "Visit number"
+                }
+              ]
+            }
+          }
+        ],
+        "status": "in-progress",
+        "class": {
+          "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+          "code": "IMP",
+          "display": "inpatient encounter"
+        },
+        "subject": {
+          "reference": "urn:uuid:df7b0a42-c3e6-5536-95de-25b2d432d5cd"
+        },
+        "location": [
+          {
+            "location": {
+              "reference": "urn:uuid:b219eb40-73d3-5571-b705-aadf80bc6211"
+            },
+            "status": "active"
+          }
+        ]
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:805f8777-56aa-5ea4-b05c-eeec7398112a",
+      "resource": {
+        "resourceType": "Location",
+        "name": "WARD2",
+        "mode": "instance",
+        "physicalType": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+              "code": "wa"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Ward: WARD2</p></div>"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:3753166e-e947-5e32-9a2b-88a40e5948d3",
+      "resource": {
+        "resourceType": "Location",
+        "name": "ROOM4",
+        "mode": "instance",
+        "physicalType": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+              "code": "ro"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Room: ROOM4</p><p>Part of: WARD2</p></div>"
+        },
+        "partOf": {
+          "reference": "urn:uuid:805f8777-56aa-5ea4-b05c-eeec7398112a"
+        }
+      }
+    },
+    {
+      "fullUrl": "urn:uuid:b219eb40-73d3-5571-b705-aadf80bc6211",
+      "resource": {
+        "resourceType": "Location",
+        "name": "BED5",
+        "mode": "instance",
+        "physicalType": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+              "code": "bd"
+            }
+          ]
+        },
+        "text": {
+          "status": "generated",
+          "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Bed: BED5</p><p>Part of: ROOM4</p></div>"
+        },
+        "partOf": {
+          "reference": "urn:uuid:3753166e-e947-5e32-9a2b-88a40e5948d3"
+        }
+      }
+    }
+  ]
+}

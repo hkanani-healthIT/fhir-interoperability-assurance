@@ -1,6 +1,6 @@
 # FHIR Interoperability & Mapping Assurance Studio (FIMAS)
 
-![Version](https://img.shields.io/badge/version-0.2.0-blue)
+![Version](https://img.shields.io/badge/version-0.4.0-blue)
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
 ![FHIR](https://img.shields.io/badge/FHIR-R4-orange)
 ![HL7](https://img.shields.io/badge/HL7-V2.5.1-green)
@@ -20,7 +20,7 @@ Data transformation between these standards introduces challenges involving inco
 
 A structurally valid FHIR resource does not necessarily guarantee that source information has been accurately preserved.
 
-## Previous Release — v0.1.0
+## Previous Release — v0.3.0
 
 The initial prototype transforms selected demographic fields from a synthetic HL7 V2 PID segment into a FHIR R4 Patient resource.
 
@@ -112,6 +112,126 @@ Event and visit information is retained in the assurance report. FHIR Encounter,
 This is a restricted synthetic demonstration profile, not a general-purpose HL7 V2 conformance validator.
 
 All datasets are synthetic.
+
+## Current Milestone — v0.3.0
+
+### Multi-Resource FHIR Transformation
+
+FIMAS extends its existing restricted HL7 V2.5.1 ADT A01 transformation capability to generate linked FHIR R4 resources.
+
+The implementation reuses the original Patient converter and ADT message parser while introducing Encounter generation, Location hierarchy construction, collection Bundle generation and local reference integrity checks.
+
+### Implemented Capabilities
+
+- FHIR Patient resource generation
+- FHIR Encounter resource generation
+- Visit identifier and encounter class mapping
+- Ward, room and bed Location resources
+- Patient-to-Encounter relationships
+- Location hierarchy using partOf references
+- Deterministic bundle-local UUIDs
+- FHIR collection Bundle generation
+- Local reference integrity checks
+- Enhanced source information accounting
+- Multi-patient synthetic test coverage
+- Automated regression and reference mutation testing
+
+### Running the Multi-Resource Prototype
+
+```powershell
+python -m src.bundle_parser
+python -m src.bundle_parser datasets/hl7v2/adt_003.hl7 --out-dir reports/v03_second
+python -m pytest -q
+```
+
+### Generated Outputs
+
+- `reports/adt_bundle.json`
+- `reports/adt_bundle_assurance.json`
+- `reports/v03_second/adt_bundle.json`
+- `reports/v03_second/adt_bundle_assurance.json`
+
+### Documentation
+
+- [Multi-Resource Architecture](docs/bundle-design.md)
+- [ADT-to-Bundle Mapping Specification](mappings/adt-to-bundle.csv)
+- [Independent Bundle Validation](validation/adt_bundle_validation.md)
+- [Benchmark Extension](docs/bundle-benchmark-extension.md)
+
+### Current Limitations
+
+The implementation generates a collection Bundle containing a Patient, Encounter and three Location resources.
+
+Conversion remains partial because event and message metadata have not been fully transformed into FHIR resources.
+
+The implementation does not create MessageHeader or Provenance resources, perform server transactions, establish enterprise patient identity or provide production healthcare integration.
+
+All project data is synthetic.
+
+## Current Milestone — v0.4.0
+
+### Configurable Mapping Engine & Advanced Mapping Assurance
+
+FIMAS introduces executable JSON mapping configurations and a separate source-aware semantic assurance component.
+
+The implementation extends the existing restricted HL7 V2.5.1 ADT A01 transformation pipeline while preserving the previously implemented Patient, Encounter and Location resources.
+
+### Implemented Capabilities
+
+- Executable JSON mapping configurations
+- Configuration structure and rule validation
+- 15 configurable scalar mapping rules
+- Direct copy, lookup and date transformation operations
+- Rule-level transformation traceability
+- Separate runtime semantic assurance
+- 31 selected semantic checks
+- Detection of incorrect transformation configurations
+- Standalone auditing of compatible FHIR Bundles
+- Output suppression when semantic discrepancies are detected
+- SHA-256 input, configuration and output fingerprints
+- Automated candidate mutation testing
+
+### Running the Configurable Transformation
+
+```powershell
+python -m src.mapping_engine
+python -m src.mapping_engine datasets/hl7v2/adt_003.hl7 --out-dir reports/v04_second
+python -m pytest -q
+```
+
+### Standalone Semantic Assurance
+
+```powershell
+python -m src.mapping_engine --candidate reports/v04/configured_bundle.json
+```
+
+### Generated Outputs
+
+- `reports/v04/configured_bundle.json`
+- `reports/v04/configured_assurance.json`
+- `reports/v04_second/configured_bundle.json`
+- `reports/v04_second/configured_assurance.json`
+
+### Documentation
+
+- [Configurable Mapping Design](docs/v04-design.md)
+- [Quick Start Guide](docs/v04-quick-start.md)
+- [Semantic Assurance Benchmark](docs/v04-benchmark-plan.md)
+- [Independent FHIR Validation](validation/v04_validation.md)
+
+### Implementation Limitations
+
+The configurable mapping engine operates on selected values within the existing five-resource collection Bundle structure.
+
+Resource creation, reference construction and certain derived elements remain implemented by the previous transformation modules.
+
+The separate semantic auditor evaluates a restricted demonstration contract. It does not provide complete semantic equivalence checking or comprehensive validation of arbitrary third-party FHIR Bundles.
+
+The JSON rule configuration is a project-specific educational format rather than an implementation of the official FHIR Mapping Language or StructureMap.
+
+Independent FHIR conformance validation remains manual.
+
+All project datasets are synthetic.
 
 ## Technology Stack
 

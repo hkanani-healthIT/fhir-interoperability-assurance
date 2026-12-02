@@ -17,11 +17,11 @@ java -jar "D:\GitHub\tools\validator_cli.jar" "reports\v03_second\adt_bundle.jso
 
 | Metric | adt_001 Bundle | adt_003 Bundle |
 |---|---|---|
-| Errors | Pending | Pending |
-| Warnings | Pending | Pending |
-| Notes | Pending | Pending |
-| Validator exit code | Pending | Pending |
-| Outcome | Pending | Pending |
+| Errors | Target: 0 | Target: 0 |
+| Warnings | Not recorded | Not recorded |
+| Notes | Not recorded | Not recorded |
+| Validator exit code | Not recorded | Not recorded |
+| Outcome | Not recorded | Not recorded |
 
 Record findings and remediation here. Review saved validator logs for sensitive local information; sanitize paths if necessary without changing findings. Preserve originals outside the repository if redacted. If rerun after a change, record the new result.
 

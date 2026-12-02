@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "profile": "fimas-adt-a01-demo",
+  "rules": [
+    {
+      "id": "P01",
+      "source": "PID-3.1",
+      "target": "Patient.identifier.0.value",
+      "operation": "copy"
+    },
+    {
+      "id": "P02",
+      "source": "PID-3.4",
+      "target": "Patient.identifier.0.system",
+      "operation": "lookup",
+      "table": {
+        "DEMO": "https://example.org/demo/mrn"
+      }
+    },
+    {
+      "id": "P03",
+      "source": "PID-3.5",
+      "target": "Patient.identifier.0.type.coding.0.code",
+      "operation": "copy"
+    },
+    {
+      "id": "P04",
+      "source": "PID-5.1",
+      "target": "Patient.name.0.family",
+      "operation": "copy"
+    },
+    {
+      "id": "P05",
+      "source": "PID-5.2",
+      "target": "Patient.name.0.given.0",
+      "operation": "copy"
+    },
+    {
+      "id": "P06",
+      "source": "PID-7",
+      "target": "Patient.birthDate",
+      "operation": "date"
+    },
+    {
+      "id": "P07",
+      "source": "PID-8",
+      "target": "Patient.gender",
+      "operation": "lookup",
+      "table": {
+        "M": "female",
+        "F": "female",
+        "O": "other",
+        "U": "unknown"
+      }
+    },
+    {
+      "id": "E01",
+      "source": "PV1-19.1",
+      "target": "Encounter.identifier.0.value",
+      "operation": "copy"
+    },
+    {
+      "id": "E02",
+      "source": "PV1-19.4",
+      "target": "Encounter.identifier.0.system",
+      "operation": "lookup",
+      "table": {
+        "DEMO": "https://example.org/demo/visit"
+      }
+    },
+    {
+      "id": "E03",
+      "source": "PV1-19.5",
+      "target": "Encounter.identifier.0.type.coding.0.code",
+      "operation": "copy"
+    },
+    {
+      "id": "E04",
+      "source": "PV1-2",
+      "target": "Encounter.class.code",
+      "operation": "lookup",
+      "table": {
+        "I": "IMP"
+      }
+    },
+    {
+      "id": "E05",
+      "source": "PV1-2",
+      "target": "Encounter.status",
+      "operation": "lookup",
+      "table": {
+        "I": "in-progress"
+      }
+    },
+    {
+      "id": "L01",
+      "source": "PV1-3.1",
+      "target": "Ward.name",
+      "operation": "copy"
+    },
+    {
+      "id": "L02",
+      "source": "PV1-3.2",
+      "target": "Room.name",
+      "operation": "copy"
+    },
+    {
+      "id": "L03",
+      "source": "PV1-3.3",
+      "target": "Bed.name",
+      "operation": "copy"
+    }
+  ]
+}
