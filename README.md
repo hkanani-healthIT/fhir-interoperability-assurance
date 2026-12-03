@@ -1,6 +1,6 @@
 # FHIR Interoperability & Mapping Assurance Studio (FIMAS)
 
-![Version](https://img.shields.io/badge/version-0.4.0-blue)
+![Version](https://img.shields.io/badge/version-0.5.0-blue)
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
 ![FHIR](https://img.shields.io/badge/FHIR-R4-orange)
 ![HL7](https://img.shields.io/badge/HL7-V2.5.1-green)
@@ -20,7 +20,7 @@ Data transformation between these standards introduces challenges involving inco
 
 A structurally valid FHIR resource does not necessarily guarantee that source information has been accurately preserved.
 
-## Previous Release — v0.3.0
+## Previous Release — v0.4.0
 
 The initial prototype transforms selected demographic fields from a synthetic HL7 V2 PID segment into a FHIR R4 Patient resource.
 
@@ -232,6 +232,61 @@ The JSON rule configuration is a project-specific educational format rather than
 Independent FHIR conformance validation remains manual.
 
 All project datasets are synthetic.
+
+## Current Milestone — v0.5.0
+
+### Integrated FHIR Conformance Validation
+
+FIMAS extends its existing configurable transformation and semantic assurance capabilities with automated execution of the official HL7 FHIR Validator.
+
+The integrated workflow evaluates source-aware semantic expectations and external FHIR conformance before accepting generated FHIR R4 Bundles.
+
+### Implemented Capabilities
+
+- Automated Java-based FHIR validator execution
+- Configurable Java executable and validator JAR paths
+- Structured FHIR OperationOutcome processing
+- Fatal, error, warning and informational finding extraction
+- Consolidated mapping, semantic and conformance reporting
+- Validator timeout and missing dependency handling
+- Output suppression on semantic or conformance failure
+- Read-only validation of existing compatible FHIR Bundles
+- Implementation guide and profile configuration
+- SHA-256 exact-byte validation traceability
+- Protection against reuse of existing output directories
+- Explicit synthetic example URL validation policy
+
+### Running Integrated Validation
+
+```powershell
+python -m src.integrated_validation --jar "D:\GitHub\tools\validator_cli.jar" --allow-example-urls --out-dir reports/v05_demo
+```
+
+Use a new output directory for every run.
+
+### Automated Regression Testing
+
+```powershell
+python -m pytest -q
+```
+
+### Documentation
+
+- [Windows Development Guide](docs/v05-windows-guide.md)
+- [Validation Evidence](validation/v05-validation-evidence.md)
+- [Release Notes](docs/v05-release-notes.md)
+
+### Implementation Limitations
+
+The implementation retains the restricted synthetic HL7 V2.5.1 ADT A01 profile and FHIR R4 collection Bundle structure.
+
+Acceptance requires successful source-aware semantic assurance, no fatal or error conformance findings, and successful validator execution.
+
+Warnings remain visible and require review.
+
+Remote terminology validation is disabled by default. Canadian implementation guide support is an experimental evaluation activity and does not establish Canadian jurisdictional compliance.
+
+All project datasets are synthetic. This application is not intended for clinical or production use.
 
 ## Technology Stack
 
