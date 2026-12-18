@@ -1,0 +1,681 @@
+{
+  "status": "accepted",
+  "semantic_audit": {
+    "status": "passed",
+    "checks": [
+      {
+        "check": "Bundle reference integrity",
+        "expected": [],
+        "actual": [],
+        "status": "passed"
+      },
+      {
+        "check": "PID-3.1 -> Patient identifier",
+        "expected": "10001",
+        "actual": "10001",
+        "status": "passed"
+      },
+      {
+        "check": "PID-3.4 -> Patient namespace",
+        "expected": "https://example.org/demo/mrn",
+        "actual": "https://example.org/demo/mrn",
+        "status": "passed"
+      },
+      {
+        "check": "PID-3.5 -> Patient identifier type",
+        "expected": "MR",
+        "actual": "MR",
+        "status": "passed"
+      },
+      {
+        "check": "Patient identifier coding system",
+        "expected": "http://terminology.hl7.org/CodeSystem/v2-0203",
+        "actual": "http://terminology.hl7.org/CodeSystem/v2-0203",
+        "status": "passed"
+      },
+      {
+        "check": "PID-5.1 -> Family",
+        "expected": "DOE",
+        "actual": "DOE",
+        "status": "passed"
+      },
+      {
+        "check": "PID-5.2 -> Given",
+        "expected": [
+          "JOHN"
+        ],
+        "actual": [
+          "JOHN"
+        ],
+        "status": "passed"
+      },
+      {
+        "check": "PID-7 -> Birth date",
+        "expected": "1980-05-15",
+        "actual": "1980-05-15",
+        "status": "passed"
+      },
+      {
+        "check": "PID-8 -> Gender",
+        "expected": "male",
+        "actual": "male",
+        "status": "passed"
+      },
+      {
+        "check": "PV1-19.1 -> Visit identifier",
+        "expected": "VISIT001",
+        "actual": "VISIT001",
+        "status": "passed"
+      },
+      {
+        "check": "PV1-19.4 -> Visit namespace",
+        "expected": "https://example.org/demo/visit",
+        "actual": "https://example.org/demo/visit",
+        "status": "passed"
+      },
+      {
+        "check": "PV1-19.5 -> Visit identifier type",
+        "expected": "VN",
+        "actual": "VN",
+        "status": "passed"
+      },
+      {
+        "check": "Visit identifier coding system",
+        "expected": "http://terminology.hl7.org/CodeSystem/v2-0203",
+        "actual": "http://terminology.hl7.org/CodeSystem/v2-0203",
+        "status": "passed"
+      },
+      {
+        "check": "PV1-2 -> Encounter class",
+        "expected": "IMP",
+        "actual": "IMP",
+        "status": "passed"
+      },
+      {
+        "check": "Encounter class coding system",
+        "expected": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        "actual": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+        "status": "passed"
+      },
+      {
+        "check": "Restricted A01 -> Encounter status",
+        "expected": "in-progress",
+        "actual": "in-progress",
+        "status": "passed"
+      },
+      {
+        "check": "Assigned location status",
+        "expected": "active",
+        "actual": "active",
+        "status": "passed"
+      },
+      {
+        "check": "PV1-3.1 -> Ward",
+        "expected": "WARD1",
+        "actual": "WARD1",
+        "status": "passed"
+      },
+      {
+        "check": "PV1-3.2 -> Room",
+        "expected": "ROOM2",
+        "actual": "ROOM2",
+        "status": "passed"
+      },
+      {
+        "check": "PV1-3.3 -> Bed",
+        "expected": "BED3",
+        "actual": "BED3",
+        "status": "passed"
+      },
+      {
+        "check": "Ward coding system",
+        "expected": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+        "actual": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+        "status": "passed"
+      },
+      {
+        "check": "Room coding system",
+        "expected": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+        "actual": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+        "status": "passed"
+      },
+      {
+        "check": "Bed coding system",
+        "expected": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+        "actual": "http://terminology.hl7.org/CodeSystem/location-physical-type",
+        "status": "passed"
+      },
+      {
+        "check": "No invented Encounter period",
+        "expected": false,
+        "actual": false,
+        "status": "passed"
+      },
+      {
+        "check": "Patient identifier cardinality",
+        "expected": 1,
+        "actual": 1,
+        "status": "passed"
+      },
+      {
+        "check": "Encounter identifier cardinality",
+        "expected": 1,
+        "actual": 1,
+        "status": "passed"
+      },
+      {
+        "check": "Patient narrative",
+        "expected": [
+          "Patient: JOHN DOE",
+          "Medical record number: 10001",
+          "Identifier system: https://example.org/demo/mrn",
+          "Date of birth: 1980-05-15",
+          "Administrative gender: male"
+        ],
+        "actual": [
+          "Patient: JOHN DOE",
+          "Medical record number: 10001",
+          "Identifier system: https://example.org/demo/mrn",
+          "Date of birth: 1980-05-15",
+          "Administrative gender: male"
+        ],
+        "status": "passed"
+      },
+      {
+        "check": "Encounter narrative",
+        "expected": [
+          "Visit: VISIT001",
+          "Class: inpatient encounter",
+          "Status: in-progress",
+          "Location: WARD1 / ROOM2 / BED3",
+          "Patient MRN: 10001"
+        ],
+        "actual": [
+          "Visit: VISIT001",
+          "Class: inpatient encounter",
+          "Status: in-progress",
+          "Location: WARD1 / ROOM2 / BED3",
+          "Patient MRN: 10001"
+        ],
+        "status": "passed"
+      },
+      {
+        "check": "Ward narrative",
+        "expected": [
+          "Ward: WARD1"
+        ],
+        "actual": [
+          "Ward: WARD1"
+        ],
+        "status": "passed"
+      },
+      {
+        "check": "Room narrative",
+        "expected": [
+          "Room: ROOM2",
+          "Part of: WARD1"
+        ],
+        "actual": [
+          "Room: ROOM2",
+          "Part of: WARD1"
+        ],
+        "status": "passed"
+      },
+      {
+        "check": "Bed narrative",
+        "expected": [
+          "Bed: BED3",
+          "Part of: ROOM2"
+        ],
+        "actual": [
+          "Bed: BED3",
+          "Part of: ROOM2"
+        ],
+        "status": "passed"
+      }
+    ],
+    "issues": []
+  },
+  "conformance": {
+    "status": "passed",
+    "fhir_version": "4.0.1",
+    "igs": [],
+    "profiles": [],
+    "terminology": "n/a",
+    "timeout_seconds": 180.0,
+    "allow_example_urls": true,
+    "input_sha256": "3c0da73d93bdf944bc8f6a7e82acb35464b0f03735be3ef4edbf056579293519",
+    "return_code": 0,
+    "issues": [
+      {
+        "severity": "warning",
+        "code": "code-invalid",
+        "details": {
+          "text": "None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/v2-0203#VN)"
+        },
+        "expression": [
+          "Bundle.entry[1].resource/*Encounter/null*/.identifier[0].type"
+        ]
+      }
+    ],
+    "counts": {
+      "fatal": 0,
+      "error": 0,
+      "warning": 1,
+      "information": 0
+    },
+    "stdout_tail": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (21 days old)\r\n  Java:   21.0.13.1 from D:\\Java on amd64 (64bit). 3796MB available\r\n  Paths:  Current = D:\\GitHub\\fhir-interoperability-assurance, Package Cache = C:\\Users\\user\\.fhir\\packages\r\n  Params: C:\\Users\\user\\AppData\\Local\\Temp\\fimas-validator-0286shvs\\candidate.json -version 4.0.1 -tx n/a -output C:\\Users\\user\\AppData\\Local\\Temp\\fimas-validator-0286shvs\\outcome.json -output-style json -allow-example-urls\r\n  Locale: Canada/CA\r\n  Jurisdiction: Canada\r\nLoading\r\n  Loading FHIR v4.0.1 from hl7.fhir.r4.core#4.0.1\r\n  Load hl7.terminology.r4#6.2.0 - 4288 resources (00:10.390)\r\n  Load hl7.fhir.uv.extensions.r4#5.2.0 - 759 resources (00:01.644)\r\n  Loaded FHIR - 8265 resources (00:00.000)\r\n  Terminology Cache at C:\\Users\\user\\AppData\\Local\\Temp\\default-tx-cache\\r4\r\n  Terminology server null - Version n/a: No Terminology Server (00:00.005)\r\n  Load hl7.terminology#7.5.0 - 4190 resources (00:03.314)\r\n  Load hl7.terminology.r5#7.5.0 - 4190 resources (00:01.474)\r\n  Load hl7.fhir.uv.extensions#5.4.1 - 885 resources (00:00.923)\r\n  Package Summary: [hl7.fhir.r4.core#4.0.1, hl7.fhir.xver-extensions#0.1.0, hl7.terminology.r4#6.2.0, hl7.fhir.uv.extensions.r4#5.2.0, hl7.terminology#7.5.0, hl7.terminology.r5#7.5.0, hl7.fhir.uv.extensions#5.4.1]\r\n  Get set... \r\n  ...go! (00:01.325)\r\nCached new session. Cache size = 1\r\nSources to validate: C:\\Users\\user\\AppData\\Local\\Temp\\fimas-validator-0286shvs\\candidate.json\r\nValidating\r\n  Validate C:\\Users\\user\\AppData\\Local\\Temp\\fimas-validator-0286shvs\\candidate.json\r\n 00:00.887\r\nDone. Times: Loading: 00:19.224, validation: 00:00.887. Memory = 420Mb\r\n\r\nDone. Times: Loading: 00:19.224, validation: 00:00.887. Max Memory = 3Gb\r\n",
+    "stderr_tail": "Dec 18, 2026 6:35:23 P.M. org.jline.utils.Log log\r\nWARNING: Unable to create a system terminal, creating a dumb terminal (enable debug logging for more information)\r\n",
+    "outcome": {
+      "resourceType": "OperationOutcome",
+      "text": {
+        "status": "generated",
+        "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p class=\"res-header-id\"><b>OperationOutcome </b></p><table class=\"grid\"><tr><td><b>Severity</b></td><td><b>Location</b></td><td><b>Code</b></td><td><b>Details</b></td><td><b>Diagnostics</b></td><td><b>Source</b></td></tr><tr><td>Warning</td><td>Bundle.entry[1].resource/*Encounter/null*/.identifier[0].type</td><td>Invalid Code</td><td>None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/v2-0203#VN)</td><td/><td>TerminologyEngine</td></tr></table></div>"
+      },
+      "extension": [
+        {
+          "url": "http://hl7.org/fhir/tools/StructureDefinition/validator-version",
+          "valueString": "FHIR Validation tool Version 7.0.8 (Git# f4943db72968). Built 2026-11-26T20:33:11.263Z (21 days old)"
+        },
+        {
+          "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-file",
+          "valueString": "C:\\Users\\user\\AppData\\Local\\Temp\\fimas-validator-0286shvs\\candidate.json"
+        }
+      ],
+      "issue": [
+        {
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-line",
+              "valueInteger": 52
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-col",
+              "valueInteger": 14
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-source",
+              "valueString": "TerminologyEngine"
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-message-id",
+              "valueCode": "Terminology_TX_NoValid_2_CC"
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/operationoutcome-issue-context",
+              "valueString": "http://hl7.org/fhir/StructureDefinition/Encounter|4.0.1"
+            }
+          ],
+          "severity": "warning",
+          "code": "code-invalid",
+          "details": {
+            "text": "None of the codings provided are in the value set 'IdentifierType' (http://hl7.org/fhir/ValueSet/identifier-type|4.0.1), and a coding SHALL come from this value set unless it has no suitable code (note that the validator cannot judge what is suitable) (codes = http://terminology.hl7.org/CodeSystem/v2-0203#VN)"
+          },
+          "expression": [
+            "Bundle.entry[1].resource/*Encounter/null*/.identifier[0].type"
+          ]
+        }
+      ]
+    }
+  },
+  "source_sha256": "be5c535810e8de783be8f9af41e3139797dd5f69601c076064bf2360cff5cb54",
+  "mapping": {
+    "status": "partial",
+    "rule_trace": [
+      {
+        "rule_id": "P01",
+        "source_field": "PID-3.1",
+        "source_value": "10001",
+        "target": "Patient.identifier.0.value",
+        "target_value": "10001",
+        "operation": "copy"
+      },
+      {
+        "rule_id": "P02",
+        "source_field": "PID-3.4",
+        "source_value": "DEMO",
+        "target": "Patient.identifier.0.system",
+        "target_value": "https://example.org/demo/mrn",
+        "operation": "lookup"
+      },
+      {
+        "rule_id": "P03",
+        "source_field": "PID-3.5",
+        "source_value": "MR",
+        "target": "Patient.identifier.0.type.coding.0.code",
+        "target_value": "MR",
+        "operation": "copy"
+      },
+      {
+        "rule_id": "P04",
+        "source_field": "PID-5.1",
+        "source_value": "DOE",
+        "target": "Patient.name.0.family",
+        "target_value": "DOE",
+        "operation": "copy"
+      },
+      {
+        "rule_id": "P05",
+        "source_field": "PID-5.2",
+        "source_value": "JOHN",
+        "target": "Patient.name.0.given.0",
+        "target_value": "JOHN",
+        "operation": "copy"
+      },
+      {
+        "rule_id": "P06",
+        "source_field": "PID-7",
+        "source_value": "19800515",
+        "target": "Patient.birthDate",
+        "target_value": "1980-05-15",
+        "operation": "date"
+      },
+      {
+        "rule_id": "P07",
+        "source_field": "PID-8",
+        "source_value": "M",
+        "target": "Patient.gender",
+        "target_value": "male",
+        "operation": "lookup"
+      },
+      {
+        "rule_id": "E01",
+        "source_field": "PV1-19.1",
+        "source_value": "VISIT001",
+        "target": "Encounter.identifier.0.value",
+        "target_value": "VISIT001",
+        "operation": "copy"
+      },
+      {
+        "rule_id": "E02",
+        "source_field": "PV1-19.4",
+        "source_value": "DEMO",
+        "target": "Encounter.identifier.0.system",
+        "target_value": "https://example.org/demo/visit",
+        "operation": "lookup"
+      },
+      {
+        "rule_id": "E03",
+        "source_field": "PV1-19.5",
+        "source_value": "VN",
+        "target": "Encounter.identifier.0.type.coding.0.code",
+        "target_value": "VN",
+        "operation": "copy"
+      },
+      {
+        "rule_id": "E04",
+        "source_field": "PV1-2",
+        "source_value": "I",
+        "target": "Encounter.class.code",
+        "target_value": "IMP",
+        "operation": "lookup"
+      },
+      {
+        "rule_id": "E05",
+        "source_field": "PV1-2",
+        "source_value": "I",
+        "target": "Encounter.status",
+        "target_value": "in-progress",
+        "operation": "lookup"
+      },
+      {
+        "rule_id": "L01",
+        "source_field": "PV1-3.1",
+        "source_value": "WARD1",
+        "target": "Ward.name",
+        "target_value": "WARD1",
+        "operation": "copy"
+      },
+      {
+        "rule_id": "L02",
+        "source_field": "PV1-3.2",
+        "source_value": "ROOM2",
+        "target": "Room.name",
+        "target_value": "ROOM2",
+        "operation": "copy"
+      },
+      {
+        "rule_id": "L03",
+        "source_field": "PV1-3.3",
+        "source_value": "BED3",
+        "target": "Bed.name",
+        "target_value": "BED3",
+        "operation": "copy"
+      }
+    ],
+    "field_accounting": [
+      {
+        "source_field": "MSH-1",
+        "source_value": "|",
+        "status": "syntax_used"
+      },
+      {
+        "source_field": "MSH-2",
+        "source_value": "^~\\&",
+        "status": "syntax_used"
+      },
+      {
+        "source_field": "MSH-3",
+        "source_value": "DEMOADT",
+        "status": "retained_metadata"
+      },
+      {
+        "source_field": "MSH-4",
+        "source_value": "DEMOHOSP",
+        "status": "retained_metadata"
+      },
+      {
+        "source_field": "MSH-5",
+        "source_value": "FIMAS",
+        "status": "retained_metadata"
+      },
+      {
+        "source_field": "MSH-6",
+        "source_value": "DEMOLAB",
+        "status": "retained_metadata"
+      },
+      {
+        "source_field": "MSH-7",
+        "source_value": "20261201100000",
+        "status": "retained_metadata"
+      },
+      {
+        "source_field": "MSH-9",
+        "source_value": "ADT^A01^ADT_A01",
+        "status": "retained_metadata"
+      },
+      {
+        "source_field": "MSH-10",
+        "source_value": "MSG001",
+        "status": "retained_metadata"
+      },
+      {
+        "source_field": "MSH-11",
+        "source_value": "T",
+        "status": "retained_metadata"
+      },
+      {
+        "source_field": "MSH-12",
+        "source_value": "2.5.1",
+        "status": "retained_metadata"
+      },
+      {
+        "source_field": "EVN-1",
+        "source_value": "A01",
+        "status": "deferred_fhir_mapping"
+      },
+      {
+        "source_field": "EVN-2",
+        "source_value": "20261201095900",
+        "status": "deferred_fhir_mapping"
+      },
+      {
+        "source_field": "PV1-1",
+        "source_value": "1",
+        "status": "intentionally_not_mapped"
+      },
+      {
+        "source_field": "PV1-2",
+        "source_value": "I",
+        "status": "mapped",
+        "target_elements": {
+          "Encounter.class": {
+            "system": "http://terminology.hl7.org/CodeSystem/v3-ActCode",
+            "code": "IMP",
+            "display": "inpatient encounter"
+          },
+          "Encounter.status": "in-progress"
+        }
+      },
+      {
+        "source_field": "PV1-3",
+        "source_value": "WARD1^ROOM2^BED3",
+        "status": "mapped",
+        "target_elements": {
+          "Location.ward.name": "WARD1",
+          "Location.room.name": "ROOM2",
+          "Location.bed.name": "BED3",
+          "Encounter.location": [
+            {
+              "location": {
+                "reference": "urn:uuid:0675779e-6be2-5328-aa78-fdd76e3d9f8b"
+              },
+              "status": "active"
+            }
+          ],
+          "Location.room.partOf": {
+            "reference": "urn:uuid:183e90f2-3a01-521d-884e-eb69d2c93d87"
+          },
+          "Location.bed.partOf": {
+            "reference": "urn:uuid:94574965-9069-5a1e-ab12-1d4d99ef0861"
+          }
+        }
+      },
+      {
+        "source_field": "PV1-19",
+        "source_value": "VISIT001^^^DEMO^VN",
+        "status": "mapped",
+        "target_elements": {
+          "Encounter.identifier": [
+            {
+              "system": "https://example.org/demo/visit",
+              "value": "VISIT001",
+              "type": {
+                "coding": [
+                  {
+                    "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+                    "code": "VN",
+                    "display": "Visit number"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "source_field": "PID-3.1",
+        "target_element": "Patient.identifier[0].value",
+        "source_value": "10001",
+        "target_value": "10001",
+        "status": "mapped"
+      },
+      {
+        "source_field": "PID-3.4",
+        "target_element": "Patient.identifier[0].system",
+        "source_value": "DEMO",
+        "target_value": "https://example.org/demo/mrn",
+        "status": "mapped"
+      },
+      {
+        "source_field": "PID-3.5",
+        "target_element": "Patient.identifier[0].type",
+        "source_value": "MR",
+        "target_value": {
+          "coding": [
+            {
+              "system": "http://terminology.hl7.org/CodeSystem/v2-0203",
+              "code": "MR",
+              "display": "Medical record number"
+            }
+          ]
+        },
+        "status": "mapped"
+      },
+      {
+        "source_field": "PID-5.1",
+        "target_element": "Patient.name[0].family",
+        "source_value": "DOE",
+        "target_value": "DOE",
+        "status": "mapped"
+      },
+      {
+        "source_field": "PID-5.2",
+        "target_element": "Patient.name[0].given",
+        "source_value": "JOHN",
+        "target_value": [
+          "JOHN"
+        ],
+        "status": "mapped"
+      },
+      {
+        "source_field": "PID-7",
+        "target_element": "Patient.birthDate",
+        "source_value": "19800515",
+        "target_value": "1980-05-15",
+        "status": "mapped"
+      },
+      {
+        "source_field": "PID-8",
+        "target_element": "Patient.gender",
+        "source_value": "M",
+        "target_value": "male",
+        "status": "mapped"
+      },
+      {
+        "source_field": "PID-1",
+        "source_value": "1",
+        "status": "intentionally_not_mapped",
+        "reason": "Segment sequence metadata"
+      }
+    ],
+    "issues": [],
+    "fhir_conformance": "not_checked",
+    "message_metadata": {
+      "sending_application": "DEMOADT",
+      "sending_facility": "DEMOHOSP",
+      "receiving_application": "FIMAS",
+      "receiving_facility": "DEMOLAB",
+      "message_datetime_raw": "20261201100000",
+      "message_type": "ADT",
+      "trigger_event": "A01",
+      "message_structure": "ADT_A01",
+      "control_id": "MSG001",
+      "processing_id": "T",
+      "version": "2.5.1"
+    },
+    "event": {
+      "event_type": "A01",
+      "recorded_datetime_raw": "20261201095900"
+    },
+    "visit": {
+      "set_id": "1",
+      "patient_class": "I",
+      "point_of_care": "WARD1",
+      "room": "ROOM2",
+      "bed": "BED3",
+      "visit_id": "VISIT001",
+      "assigning_authority": "DEMO",
+      "identifier_type": "VN"
+    },
+    "limitations": [
+      "Collection Bundle only; no FHIR message or transaction semantics",
+      "EVN deferred; MSH retained as report metadata",
+      "No Encounter.period inferred from event or message timestamps",
+      "Synthetic namespace and bundle-local location identity only",
+      "Local profile checks, not full HL7 V2 conformance"
+    ]
+  },
+  "rules_sha256": "e6ee850c1564bc900e66e9b4dd47fc22c8e2533f01f75f21b04fa89bdd00f7ca",
+  "candidate_sha256": "3c0da73d93bdf944bc8f6a7e82acb35464b0f03735be3ef4edbf056579293519"
+}
