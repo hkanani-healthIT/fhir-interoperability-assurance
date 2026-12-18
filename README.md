@@ -1,10 +1,10 @@
 # FHIR Interoperability & Mapping Assurance Studio (FIMAS)
 
-![Version](https://img.shields.io/badge/version-0.5.0-blue)
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
 ![Python](https://img.shields.io/badge/Python-3.12-blue)
 ![FHIR](https://img.shields.io/badge/FHIR-R4-orange)
 ![HL7](https://img.shields.io/badge/HL7-V2.5.1-green)
-![Status](https://img.shields.io/badge/status-Proof%20of%20Concept-yellow)
+![Status](https://img.shields.io/badge/status-Portfolio%20MVP-success)
 
 ## Project Overview
 
@@ -288,6 +288,91 @@ Remote terminology validation is disabled by default. Canadian implementation gu
 
 All project datasets are synthetic. This application is not intended for clinical or production use.
 
+## Final Release — v1.0.0
+
+### Streamlit Portfolio MVP
+
+FIMAS is completed as a focused, interactive healthcare interoperability portfolio proof of concept.
+
+The Streamlit application provides a user interface over the existing Python transformation and assurance engine. It preserves the restricted synthetic HL7 V2.5.1 ADT A01 workflow, configurable mapping, independent semantic assurance and integrated base FHIR R4 validation.
+
+### Implemented capabilities
+
+- Synthetic ADT 001 and ADT 003 fixture selection
+- Configurable default and intentional negative-test mapping selection
+- Existing integrated assurance engine reused without a separate REST API
+- Five-resource FHIR R4 collection Bundle display
+- Executable mapping trace and independent semantic-check display
+- FHIR validation findings and warning review
+- SHA-256 traceability fingerprints
+- Downloadable accepted FHIR Bundle
+- Downloadable JSON assurance report
+- One-command Windows launcher
+
+### Run the application
+
+Install the optional Streamlit dependency:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-streamlit.txt
+```
+
+Start FIMAS:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1 --server.port 8501
+```
+
+Alternatively, double-click `start_fimas.bat`.
+
+Open http://localhost:8501.
+
+### Automated tests
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+Record the actual final test count and local validation evidence in `validation/v1.0-acceptance-evidence.md`.
+
+### Documentation
+
+- [Streamlit MVP Development Guide](docs/v1.0-streamlit-guide.md)
+- [Final Release Notes](docs/v1.0-release-notes.md)
+- [Acceptance Evidence](validation/v1.0-acceptance-evidence.md)
+
+### Final scope and limitations
+
+FIMAS is a restricted synthetic-data portfolio MVP. It is not a general-purpose HL7 parser, clinical application or production healthcare integration engine.
+
+The final release does not include a REST API, Postman integration, SQL database, authentication, cloud hosting or real patient-data processing.
+
+Base FHIR R4 validation does not establish Canadian jurisdictional profile compliance. All demonstration data is synthetic.
+```
+
+## 3. Update the development roadmap
+
+Replace the old future-work checklist with a completed-project summary. Preserve the separate known-limitations section.
+
+```markdown
+## Development Roadmap
+
+- [x] Project initialization and synthetic PID transformation
+- [x] Restricted HL7 V2.5.1 ADT A01 processing
+- [x] Multi-resource FHIR R4 collection Bundle generation
+- [x] Configurable JSON mapping engine
+- [x] Independent semantic assurance
+- [x] Integrated HL7 FHIR Validator execution
+- [x] SHA-256 transformation and validation traceability
+- [x] Automated regression testing
+- [x] Streamlit portfolio interface
+- [x] Downloadable FHIR Bundle and assurance report
+- [x] Final v1.0.0 portfolio release
+
+FIMAS is complete as a portfolio MVP. Further product expansion is outside the current project scope.
+```
+
+
 ## Technology Stack
 
 - Python 3.12
@@ -352,31 +437,33 @@ Generated outputs are available in the reports directory.
 
 ## Development Roadmap
 
-- [x] Project initialization
-- [x] Synthetic PID dataset
-- [x] Source-to-target mapping specification
-- [x] Expected FHIR resource definition
-- [x] Initial transformation engine
-- [x] Mapping assurance report
-- [x] Automated testing
-- [x] Independent base FHIR R4 validation
-- [x] Initial technical documentation
-- [ ] Complete HL7 ADT message ingestion
-- [ ] Executable converter benchmarking
-- [ ] Multi-resource FHIR transformation
-- [ ] Configurable mapping rules
-- [ ] Integrated FHIR validation
-- [ ] Regional profile validation
-- [ ] Backend API
-- [ ] Interactive web interface
+## Development Roadmap
+
+- [x] Project initialization and synthetic PID transformation
+- [x] Restricted HL7 V2.5.1 ADT A01 processing
+- [x] Multi-resource FHIR R4 collection Bundle generation
+- [x] Configurable JSON mapping engine
+- [x] Independent semantic assurance
+- [x] Integrated HL7 FHIR Validator execution
+- [x] SHA-256 transformation and validation traceability
+- [x] Automated regression testing
+- [x] Streamlit portfolio interface
+- [x] Downloadable FHIR Bundle and assurance report
+- [x] Final v1.0.0 portfolio release
+
+FIMAS is complete as a portfolio MVP. Further product expansion is outside the current project scope.
 
 ## Current Limitations
 
-This prototype supports a restricted synthetic PID segment and is not a complete HL7 V2 parser or enterprise integration engine.
+## Known Limitations
 
-The mapping CSV is currently a design specification rather than executable configuration.
+FIMAS supports a restricted synthetic HL7 V2.5.1 ADT A01 demonstration profile and a restricted FHIR R4 collection Bundle structure. It is not a general-purpose HL7 parser or production integration engine.
 
-Independent validation has been performed for one synthetic Patient resource. Regional profile conformance and production readiness have not been established.
+Base FHIR R4 validation does not establish Canadian jurisdictional profile compliance. Terminology warnings and profile limitations remain documented.
+
+The final release does not include a REST API, Postman integration, SQL database, authentication, cloud hosting, arbitrary HL7 upload or real patient-data processing.
+
+All demonstration data is synthetic. FIMAS is not intended for clinical decision-making, patient care or production use.
 
 ## Development Approach
 
