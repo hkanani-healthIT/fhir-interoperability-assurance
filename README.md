@@ -40,7 +40,7 @@ Details: [System Architecture](docs/architecture.md)
 
 ## Why the semantic check matters
 
-The project ships an intentionally broken mapping configuration for testing. It produces a Bundle that is structurally valid FHIR but maps a value incorrectly. The FHIR Validator alone would accept it. The semantic audit catches it and FIMAS withholds the output. You can run this from the Streamlit app by selecting the negative-test mapping.
+The project ships an intentionally broken mapping that records a male patient as female. "female" is a valid FHIR code, so a structural check alone has nothing to flag. The semantic audit compares the output to the HL7 source, catches the mismatch, and FIMAS withholds the Bundle before it reaches the validator. You can try this in the Streamlit app by selecting the negative test mapping.
 
 ## Quick start (Windows)
 
